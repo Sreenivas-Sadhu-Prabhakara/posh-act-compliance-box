@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>PoSH Act Compliance Box · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> PoSH Compliance Box <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your register is stored"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Services · India · for the Internal Committee</p>
+    <h1>PoSH Act compliance box</h1>
+    <p class="lede">The Internal Committee's own record-keeping: whether the Committee is properly constituted, the documents the employer has to be able to produce, a confidential case register that counts the ninety-day inquiry clock, and the figures for the annual report to the District Officer.</p>
+    <div class="who">
+      <span class="pill">HR consultants · small-company admins · IC members</span>
+      <span class="pill reg">Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013</span>
+      <span class="pill">Runs on your machine · nothing leaves it</span>
+    </div>
+  </section>
+
+  <p class="note warnbox">This is a record-keeping and compliance aid. <strong>It is not legal advice and it decides nothing.</strong> Whether a complaint is made out, whether to extend a time limit, what action to recommend — the Act gives those decisions to the Internal Committee and to nobody else. Every period and threshold below is editable and labelled <em>check current rules</em>, because the Act and the Rules have been amended before.</p>
+
+  <div class="siteline">
+    <div class="field">
+      <label for="asof">As of <span class="hint">leave at today, or look ahead to a date</span></label>
+      <div class="inp"><input type="date" id="asof"></div>
+    </div>
+    <div class="field">
+      <label for="workers">Workers at this workplace <span class="hint">what the threshold turns on</span></label>
+      <div class="inp"><input type="number" id="workers" min="0" step="1"></div>
+    </div>
+  </div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="committee" aria-pressed="true">Internal Committee</button>
+    <button type="button" data-tab="register" aria-pressed="false">Case register</button>
+    <button type="button" data-tab="case" aria-pressed="false">Add or edit a case</button>
+    <button type="button" data-tab="documents" aria-pressed="false">Documents</button>
+    <button type="button" data-tab="annual" aria-pressed="false">Annual report</button>
+    <button type="button" data-tab="awareness" aria-pressed="false">Workshops</button>
+    <button type="button" data-tab="settings" aria-pressed="false">Settings &amp; the rules</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── Internal Committee ───────── -->
+  <section class="card panel" id="panel-committee">
+    <h2>Is the Internal Committee properly constituted?</h2>
+    <div id="committee-verdict"></div>
+    <div id="committee-findings"></div>
+
+    <h3 class="sub">Members seated on this date</h3>
+    <div class="tablewrap">
+      <table class="breakdown" id="members-table">
+        <thead><tr><th>Seat</th><th>Name</th><th>Designation / organisation</th><th>Woman</th><th>Nominated</th><th>Term to</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="members-empty" hidden>No Member recorded yet.</p>
+    <p class="hint">Who sits on the Committee is published information: section 4(1) requires a written order and section 19 requires the names and contact details to be displayed at the workplace. Nothing about a complaint is kept beside these names.</p>
+
+    <h3 class="sub">Add or replace a Member</h3>
+    <div class="row3">
+      <div class="field"><label for="m-name">Name</label><div class="inp"><input type="text" id="m-name"></div></div>
+      <div class="field"><label for="m-role">Seat</label>
+        <select id="m-role">
+          <option value="presiding">Presiding Officer — a woman at a senior level (s.4(2)(a))</option>
+          <option value="employee">Member from amongst employees (s.4(2)(b))</option>
+          <option value="external">External Member — NGO or familiar with these issues (s.4(2)(c))</option>
+        </select>
+      </div>
+      <div class="field"><label for="m-designation">Designation</label><div class="inp"><input type="text" id="m-designation"></div></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label for="m-organisation">Organisation <span class="hint">external seat only</span></label><div class="inp"><input type="text" id="m-organisation"></div></div>
+      <div class="field"><label for="m-email">Email</label><div class="inp"><input type="text" id="m-email"></div></div>
+      <div class="field"><label for="m-phone">Phone</label><div class="inp"><input type="text" id="m-phone"></div></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label for="m-nominated">Nominated on</label><div class="inp"><input type="date" id="m-nominated"></div></div>
+      <div class="field"><label for="m-term">Term ends on <span class="hint">blank = the longest the Act allows</span></label><div class="inp"><input type="date" id="m-term"></div></div>
+      <div class="field"><label for="m-woman">Woman <span class="hint">s.4(2)(a) and s.4(4) turn on it</span></label>
+        <select id="m-woman"><option value="yes">Yes</option><option value="no">No</option></select>
+      </div>
+    </div>
+    <div class="btnrow"><button class="btn primary" type="button" id="m-save">Save Member</button><button class="btn ghost" type="button" id="m-clear">Clear the form</button></div>
+  </section>
+
+  <!-- ───────── case register ───────── -->
+  <section class="card panel" id="panel-register" hidden>
+    <h2>Case register, most pressing first</h2>
+    <div class="counts" id="board-counts"></div>
+    <p class="note">This register holds <strong>case references and dates, not names</strong>. Section 16 of the Act prohibits making known the contents of a complaint or the identity of the aggrieved woman, the respondent or the witnesses. Those stay in the Committee's own sealed custody; the file this tool writes can be opened to check a date without breaching that section. The duty is yours, not the tool's.</p>
+    <div id="board"></div>
+    <p class="empty" id="board-empty" hidden>No case on the register. That is a good state to be in, and the annual report still has to be filed.</p>
+  </section>
+
+  <!-- ───────── add or edit a case ───────── -->
+  <section class="card panel" id="panel-case" hidden>
+    <h2>Add or edit a case</h2>
+    <p class="hint">Use the Committee's own serial number as the reference. Do not type anybody's name into any field here — not in the category, not in the notes. The clock is what this register is for.</p>
+    <div class="row3">
+      <div class="field"><label for="c-ref">Case reference</label><div class="inp"><input type="text" id="c-ref" placeholder="IC/2026/01"></div></div>
+      <div class="field"><label for="c-received">Complaint received on</label><div class="inp"><input type="date" id="c-received"></div></div>
+      <div class="field"><label for="c-incident">Incident on <span class="hint">the last one, if a series</span></label><div class="inp"><input type="date" id="c-incident"></div></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label for="c-series">A series of incidents</label><select id="c-series"><option value="no">No</option><option value="yes">Yes</option></select></div>
+      <div class="field"><label for="c-route">Route</label>
+        <select id="c-route">
+          <option value="inquiry">Inquiry by the Internal Committee (s.11)</option>
+          <option value="conciliation">Conciliation at her request (s.10)</option>
+          <option value="local">Local Committee (s.6)</option>
+        </select>
+      </div>
+      <div class="field"><label for="c-against">Against the employer <span class="hint">goes to the Local Committee</span></label><select id="c-against"><option value="no">No</option><option value="yes">Yes</option></select></div>
+    </div>
+    <div class="field"><label for="c-category">Category <span class="hint">a short, non-identifying phrase, for the annual report</span></label><div class="inp"><input type="text" id="c-category" maxlength="120" placeholder="unwelcome verbal conduct of a sexual nature"></div></div>
+
+    <h3 class="sub">Extension of the time limit (proviso to s.9(1))</h3>
+    <div class="row2">
+      <div class="field"><label for="c-ext-on">Extension granted on</label><div class="inp"><input type="date" id="c-ext-on"></div></div>
+      <div class="field"><label for="c-ext-why">Reasons recorded in writing <span class="hint">the proviso requires them</span></label><div class="inp"><input type="text" id="c-ext-why"></div></div>
+    </div>
+
+    <h3 class="sub">The statutory steps</h3>
+    <div class="row3">
+      <div class="field"><label for="c-copy">Copy to the respondent</label><div class="inp"><input type="date" id="c-copy"></div></div>
+      <div class="field"><label for="c-reply">Respondent replied</label><div class="inp"><input type="date" id="c-reply"></div></div>
+      <div class="field"><label for="c-hearings">Hearings held</label><div class="inp"><input type="number" id="c-hearings" min="0" step="1"></div></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label for="c-interim-on">Interim relief ordered on (s.12)</label><div class="inp"><input type="date" id="c-interim-on"></div></div>
+      <div class="field"><label for="c-interim">What was ordered</label><div class="inp"><input type="text" id="c-interim"></div></div>
+      <div class="field"><label for="c-settlement">Settlement recorded on (s.10)</label><div class="inp"><input type="date" id="c-settlement"></div></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label for="c-inquiry">Inquiry completed on (s.11(4))</label><div class="inp"><input type="date" id="c-inquiry"></div></div>
+      <div class="field"><label for="c-report">Report to the employer (s.13(1))</label><div class="inp"><input type="date" id="c-report"></div></div>
+      <div class="field"><label for="c-acted">Employer acted on (s.13(4))</label><div class="inp"><input type="date" id="c-acted"></div></div>
+    </div>
+
+    <h3 class="sub">How it ended</h3>
+    <div class="row3">
+      <div class="field"><label for="c-outcome">Outcome</label>
+        <select id="c-outcome">
+          <option value="pending">Pending</option>
+          <option value="settled">Settled by conciliation</option>
+          <option value="upheld">Allegation proved; recommendation made</option>
+          <option value="not-proved">Allegation not proved</option>
+          <option value="withdrawn">Withdrawn by the complainant</option>
+          <option value="transferred">Transferred to the Local Committee</option>
+        </select>
+      </div>
+      <div class="field"><label for="c-closed">Closed on</label><div class="inp"><input type="date" id="c-closed"></div></div>
+      <div class="field"><label for="c-appealed">Appeal filed on (s.18)</label><div class="inp"><input type="date" id="c-appealed"></div></div>
+    </div>
+    <div class="field"><label for="c-action">Nature of the action taken by the employer <span class="hint">the annual report states this; keep it general</span></label><div class="inp"><input type="text" id="c-action" placeholder="written warning and transfer"></div></div>
+    <div class="field"><label for="c-notes">Notes <span class="hint">no names</span></label><div class="inp"><input type="text" id="c-notes"></div></div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="c-save">Save case</button>
+      <button class="btn ghost" type="button" id="c-clear">Clear the form</button>
+      <button class="btn ghost" type="button" id="c-delete">Delete this case</button>
+    </div>
+  </section>
+
+  <!-- ───────── documents ───────── -->
+  <section class="card panel" id="panel-documents" hidden>
+    <h2>The documents the employer has to be able to produce</h2>
+    <p class="hint">Drafts, generated from what you have typed in. Every one of them is a document the employer signs and is answerable for: read it, fill in every [square bracket], and have it checked. Nothing here has been settled by a lawyer.</p>
+    <div class="seg docpick">
+      <button type="button" data-doc="ic-order" aria-pressed="true">Order constituting the IC (s.4(1))</button>
+      <button type="button" data-doc="policy" aria-pressed="false">Policy against sexual harassment</button>
+      <button type="button" data-doc="notice" aria-pressed="false">Notice for display (s.19(b))</button>
+    </div>
+    <div class="btnrow"><a class="btn ghost" id="doc-download" download>Download as a text file</a></div>
+    <pre id="doc-text">Loading…</pre>
+  </section>
+
+  <!-- ───────── annual report ───────── -->
+  <section class="card panel" id="panel-annual" hidden>
+    <h2>Annual report to the District Officer (ss. 21 and 22)</h2>
+    <div class="row2">
+      <div class="field"><label for="a-year">Report for the year</label><div class="inp"><input type="number" id="a-year" min="1900" max="2200" step="1"></div></div>
+      <div class="field"><label>Due by <span class="hint">your own setting — check current rules</span></label><p class="dueline" id="a-due"></p></div>
+    </div>
+    <div id="annual-figures"></div>
+    <div id="annual-notes"></div>
+    <div class="btnrow"><a class="btn ghost" id="a-download" download>Download the report as a text file</a></div>
+    <pre id="a-text">Loading…</pre>
+  </section>
+
+  <!-- ───────── workshops ───────── -->
+  <section class="card panel" id="panel-awareness" hidden>
+    <h2>Workshops and awareness programmes (s.19(c))</h2>
+    <p class="hint">Section 19(c) requires the employer to organise workshops and awareness programmes at regular intervals, and orientation programmes for the Members of the Committee. The annual report has to state how many were carried out, so they are recorded here as they happen rather than reconstructed in January.</p>
+    <div class="tablewrap">
+      <table class="breakdown" id="awareness-table">
+        <thead><tr><th>Date</th><th>What it was</th><th class="num">Participants</th><th>Notes</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="awareness-empty" hidden>Nothing recorded. A nought in the annual report is an answer the District Officer will read.</p>
+    <div class="row3">
+      <div class="field"><label for="w-on">Date</label><div class="inp"><input type="date" id="w-on"></div></div>
+      <div class="field"><label for="w-kind">What it was</label><div class="inp"><input type="text" id="w-kind" placeholder="All-staff workshop"></div></div>
+      <div class="field"><label for="w-participants">Participants</label><div class="inp"><input type="number" id="w-participants" min="0" step="1"></div></div>
+    </div>
+    <div class="field"><label for="w-notes">Notes</label><div class="inp"><input type="text" id="w-notes"></div></div>
+    <div class="btnrow"><button class="btn primary" type="button" id="w-save">Record it</button></div>
+  </section>
+
+  <!-- ───────── settings ───────── -->
+  <section class="card panel" id="panel-settings" hidden>
+    <h2>The workplace</h2>
+    <div class="row2">
+      <div class="field"><label for="s-name">Name of the employer</label><div class="inp"><input type="text" id="s-name"></div></div>
+      <div class="field"><label for="s-unit">Office or administrative unit <span class="hint">s.4(1) requires an IC at each</span></label><div class="inp"><input type="text" id="s-unit"></div></div>
+    </div>
+    <div class="field"><label for="s-address">Address</label><div class="inp"><input type="text" id="s-address"></div></div>
+    <div class="row2">
+      <div class="field"><label for="s-district">District</label><div class="inp"><input type="text" id="s-district"></div></div>
+      <div class="field"><label for="s-do">District Officer <span class="hint">notified by the State Government</span></label><div class="inp"><input type="text" id="s-do"></div></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="s-signatory">Signatory</label><div class="inp"><input type="text" id="s-signatory"></div></div>
+      <div class="field"><label for="s-post">Post held</label><div class="inp"><input type="text" id="s-post"></div></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label for="s-order-ref">IC order number</label><div class="inp"><input type="text" id="s-order-ref"></div></div>
+      <div class="field"><label for="s-order-on">IC order dated</label><div class="inp"><input type="date" id="s-order-on"></div></div>
+      <div class="field"><label for="s-policy-on">Policy adopted on</label><div class="inp"><input type="date" id="s-policy-on"></div></div>
+    </div>
+    <div class="btnrow"><button class="btn primary" type="button" id="s-save">Save the workplace</button></div>
+
+    <h3 class="sub">The periods and thresholds this tool counts with</h3>
+    <p class="note">Each figure below is editable and each is marked <strong>check current rules</strong>. The defaults are the Act's own figures as this tool reads them, and the provision is named beside each one so you can go and read it. Where no provision fixes a figure, the row says so instead of citing a section.</p>
+    <div id="params-fields"></div>
+    <h3 class="sub">The working week</h3>
+    <p class="hint">Two of the periods above are counted in working days. A six-day week is the cautious default: it puts those deadlines earlier, never later, than a five-day week would.</p>
+    <div id="weekly-off" class="weekoff"></div>
+    <div class="row2">
+      <div class="field"><label for="p-holiday">Add a holiday</label><div class="inp"><input type="date" id="p-holiday"></div></div>
+      <div class="field"><label>Holidays recorded</label><p class="dueline" id="holiday-list"></p></div>
+    </div>
+    <div class="btnrow"><button class="btn primary" type="button" id="p-save">Save the parameters</button><button class="btn ghost" type="button" id="p-reset">Back to the Act's own figures</button></div>
+
+    <h3 class="sub">Where your data is</h3>
+    <p class="hint">One JSON file on this machine, written readable only by the account that runs this tool, at <code id="data-file-2"></code>. The tool makes no outbound network connection of any kind: no telemetry, no update check, no cloud. Whoever can log in as this user, and whoever holds the backup of that file, can read the register — put it somewhere that matters, and remember that the duty under section 16 is the employer's and the Committee's, not a file mode's.</p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>PoSH Act Compliance Box — part of <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME</a>. MIT licensed.</span>
+    <span>Not legal advice. The Internal Committee decides; this counts days.</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

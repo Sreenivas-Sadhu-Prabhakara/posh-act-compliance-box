@@ -1,0 +1,18 @@
+# the built binary
+/posh-act-compliance-box
+/posh-act-compliance-box.exe
+
+# the register — confidential complaint records, never commit them
+*-data.json
+*-data.json.tmp-*
+*.passphrase
+
+# scratch space for local test runs
+.tmp/
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

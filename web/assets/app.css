@@ -1,0 +1,127 @@
+/* PoSH Act Compliance Box — the few components the shared kit does not carry:
+   the compliance verdict, finding rows, clock chips and the case cards.
+   Everything is built from the kit's own tokens so light and dark both work
+   without a second set of colours. */
+
+.tabs { margin: 18px 0; }
+.panel { margin-bottom: 22px; }
+.panel h3.sub { margin: 26px 0 6px; font-size: .98rem; }
+.panel p.hint { font-size: .85rem; color: var(--ink-3); max-width: 76ch; margin: 0 0 12px; }
+
+.flash { font-size: .88rem; border-radius: 8px; padding: 10px 14px; margin: 0 0 16px;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); }
+.flash[data-level="bad"] { border-left: 3px solid var(--bad); color: var(--bad); }
+.flash[data-level="ok"] { border-left: 3px solid var(--ok); color: var(--ok); }
+
+.empty { font-size: .9rem; color: var(--ink-3); }
+.dueline { margin: 6px 0 0; font-family: var(--mono); font-size: .85rem; color: var(--ink-2); }
+
+.warnbox { border-left-color: var(--tool); margin: 22px 0 0; }
+
+/* The data file's absolute path can be any length; keep it on one line and let
+   it end in an ellipsis rather than reflow the whole topbar. The full path is
+   in the title attribute and under Settings. */
+#data-file { max-width: 34ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.siteline { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: end; margin: 22px 0 0; }
+.siteline .field { margin: 0; }
+.row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+/* the one-line verdict */
+.verdict { border-radius: var(--radius); padding: 16px 18px; margin: 0 0 16px;
+  border: 1px solid var(--line); background: var(--surface-2); }
+.verdict .v { font-size: 1.25rem; font-weight: 800; letter-spacing: -.02em; }
+.verdict .sub { font-size: .88rem; color: var(--ink-2); margin-top: 4px; }
+.verdict.good { border-left: 4px solid var(--ok); } .verdict.good .v { color: var(--ok); }
+.verdict.bad  { border-left: 4px solid var(--bad); } .verdict.bad .v { color: var(--bad); }
+
+/* findings */
+.finding { border: 1px solid var(--line); border-radius: 8px; padding: 11px 14px; margin: 0 0 9px;
+  background: var(--surface-2); }
+.finding .t { font-weight: 700; font-size: .92rem; }
+.finding .d { font-size: .86rem; color: var(--ink-2); margin-top: 3px; }
+.finding .p { font-family: var(--mono); font-size: .7rem; color: var(--ink-3); margin-top: 6px; }
+.finding.gap { border-left: 3px solid var(--bad); } .finding.gap .t { color: var(--bad); }
+.finding.warning { border-left: 3px solid var(--warn); } .finding.warning .t { color: var(--warn); }
+.finding.met { border-left: 3px solid var(--ok); }
+
+/* counts strip */
+.counts { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 16px; }
+.counts .c { flex: 1 1 110px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface-2); padding: 10px 12px; }
+.counts .c .n { font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.counts .c .l { font-size: .7rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+.counts .c.red { border-left: 3px solid var(--bad); } .counts .c.red .n { color: var(--bad); }
+.counts .c.amber { border-left: 3px solid var(--warn); } .counts .c.amber .n { color: var(--warn); }
+.counts .c.green { border-left: 3px solid var(--ok); } .counts .c.green .n { color: var(--ok); }
+
+/* a case card with its clocks */
+.casecard { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2);
+  padding: 14px 16px; margin: 0 0 14px; }
+.casecard.red { border-left: 3px solid var(--bad); }
+.casecard .head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.casecard .ref { font-family: var(--mono); font-weight: 700; font-size: .95rem; }
+.casecard .meta { font-size: .8rem; color: var(--ink-3); }
+.casecard .next { font-size: .88rem; color: var(--ink); margin: 8px 0 0; }
+.casecard .next b { color: var(--tool-text); }
+.casecard .limitation { font-size: .82rem; color: var(--warn); margin: 6px 0 0; }
+.casecard .clocks { margin: 10px 0 0; display: grid; gap: 6px; }
+.clockrow { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: baseline;
+  font-size: .84rem; padding: 5px 0; border-top: 1px solid var(--line); }
+.clockrow .n { color: var(--ink-2); }
+.clockrow .n .prov { display: block; font-family: var(--mono); font-size: .68rem; color: var(--ink-3); }
+.clockrow .n .nt { display: block; font-size: .78rem; color: var(--ink-3); margin-top: 3px; max-width: 70ch; }
+.clockrow .when { font-family: var(--mono); font-size: .78rem; white-space: nowrap; }
+
+.chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono);
+  font-size: .7rem; padding: 3px 8px; border-radius: 6px; white-space: nowrap;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); }
+.chip::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--ink-3); }
+.chip.red { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 40%, var(--line)); }
+.chip.red::before { background: var(--bad); }
+.chip.amber { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, var(--line)); }
+.chip.amber::before { background: var(--warn); }
+.chip.green { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, var(--line)); }
+.chip.green::before { background: var(--ok); }
+
+.tablewrap { overflow-x: auto; }
+.breakdown button { font: inherit; font-size: .78rem; cursor: pointer; padding: 4px 9px;
+  border-radius: 6px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); }
+.breakdown button:hover { color: var(--bad); border-color: var(--bad); }
+
+/* the parameter table, each row with its provision */
+.param { display: grid; grid-template-columns: 1fr 120px; gap: 12px; align-items: center;
+  border-bottom: 1px solid var(--line); padding: 9px 0; }
+.param .l { font-size: .88rem; color: var(--ink-2); }
+.param .l .prov { display: block; font-family: var(--mono); font-size: .68rem; color: var(--ink-3); margin-top: 2px; }
+.param .l .cc { font-family: var(--mono); font-size: .66rem; text-transform: uppercase; letter-spacing: .04em;
+  color: var(--warn); margin-left: 6px; }
+.param .l .cc.practice { color: var(--bad); }
+.param input, .param select { padding: 7px 9px; font-size: .88rem; }
+.param .unit { font-family: var(--mono); font-size: .7rem; color: var(--ink-3); }
+
+.weekoff { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
+.weekoff button { font: inherit; font-size: .8rem; cursor: pointer; padding: 7px 11px; border-radius: 8px;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); }
+.weekoff button[aria-pressed="true"] { background: var(--tool); color: #fff; border-color: var(--tool); }
+
+.docpick { margin: 0 0 14px; }
+pre#doc-text, pre#a-text { max-height: 70vh; overflow: auto; white-space: pre-wrap; }
+
+.figures { width: 100%; border-collapse: collapse; font-size: .9rem; margin: 0 0 16px; }
+.figures th, .figures td { text-align: left; padding: 8px 4px; border-bottom: 1px solid var(--line); }
+.figures td.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; font-weight: 700; }
+.figures tr.aside td { color: var(--ink-3); font-size: .85rem; }
+
+/* ---- narrow screens ----
+   Last in the file on purpose: these override rules of the same specificity
+   declared above, and a later declaration wins. */
+@media (max-width: 720px) {
+  .row2, .row3, .siteline { grid-template-columns: 1fr; }
+  /* The data file's absolute path is long enough to push the whole topbar past
+     a phone's viewport. It is also shown under Settings, so drop it here. */
+  #data-file { display: none; }
+  .clockrow { grid-template-columns: 1fr; }
+  .clockrow .when { white-space: normal; }
+  .chip { white-space: normal; }
+}

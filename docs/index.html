@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>PoSH Act Compliance Box · Open MSME</title>
+<meta name="description" content="A free, offline, single-binary record-keeping aid for the Internal Committee under India's Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013: a composition check against section 4, draft IC order, policy and display notice, a confidential case register counting the ninety-day inquiry clock, and the figures for the annual report to the District Officer.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> PoSH Compliance Box <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Services · India · for the Internal Committee</p>
+    <h1>PoSH Act compliance box</h1>
+    <p class="lede">Every employer with ten or more workers has to constitute an Internal Committee, keep a confidential case register, and report to the District Officer each year. Most small employers are quietly non-compliant — not out of indifference, but because nobody ever handed them the forms. This is the box of forms, and the clock that goes with them.</p>
+    <div class="who">
+      <span class="pill">HR consultants · small-company admins · IC members</span>
+      <span class="pill reg">Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013</span>
+      <span class="pill">One binary · runs offline on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <div class="note">
+      <p><strong>This is a compliance and record-keeping aid. It is not legal advice and it decides nothing.</strong> Whether a complaint is made out, whether to extend a time limit, what action to recommend — the Act gives those decisions to the Internal Committee and to nobody else. The tool counts days, checks a composition against the Act's own list, and writes drafts for a person to read, fill in and sign.</p>
+      <p>Every period and threshold in it is an editable parameter, labelled <em>check current rules</em> and shown with the provision it comes from. The Act and the Rules have been amended before. Where no provision fixes a figure, the tool says so instead of citing a section, and it states no penalty amount at all.</p>
+    </div>
+
+    <h2>What it does</h2>
+
+    <p><strong>It checks whether the Internal Committee is properly constituted — on a date.</strong> Section 4(2) fixes the composition: a Presiding Officer who is a woman employed at a senior level at the workplace, not less than two Members from amongst employees, and one Member from a non-governmental organisation or association committed to the cause of women, or a person familiar with issues relating to sexual harassment. Section 4(4) requires at least one-half of the total Members nominated to be women. Section 4(3) caps a term at three years from nomination.</p>
+
+    <p>That last one is the trap, and it is why the check is tied to a date rather than to a tick-box. A Committee constituted correctly in 2026 is not a Committee in 2029, and nothing announces the change: the terms simply run out. The tool reports a Member whose term has gone as <em>not seated</em>, recounts the composition without them, and warns sixty days before each term ends so that the fresh order of nomination is written while there is still a Committee to write it. It also warns when the Committee is exactly the size of the inquiry quorum, because one absence then stops an inquiry.</p>
+
+    <p>What it will not do is pretend to judgements it cannot make. Whether a particular post is "a senior level at the workplace" within section 4(2)(a), or whether a Member is in fact committed to the cause of women, is a judgement about your own organisation. The tool says so in the finding rather than implying it has checked.</p>
+
+    <p><strong>It writes the three documents the employer has to be able to produce.</strong> The written order constituting the Committee that section 4(1) requires, naming every seated Member with their seat, their term and their contact details. A policy against sexual harassment, built from the Act's own structure — the definition in section 2(n), the circumstances in section 3(2), conciliation under section 10, the inquiry, interim relief under section 12, action under section 13, the false-complaint provision in section 14, confidentiality under section 16, appeal under section 18, the employer's own duties under section 19. And the notice section 19(b) requires to be displayed at a conspicuous place at the workplace.</p>
+
+    <p>They come out as plain text with the periods filled in from your own parameters and a <code>[square bracket]</code> wherever the employer has to decide something. Change the inquiry period in the settings and the policy changes with it: the documents are generated, not templated. Each one carries a line saying it is a draft, that it is not legal advice, and that the employer who signs it is answerable for it.</p>
+
+    <p><strong>It keeps a case register that counts the clocks.</strong> Seven statutory periods run on a complaint and they do not all start on the same day, which is the whole difficulty:</p>
+
+    <ul>
+      <li>the period to make a complaint — three months from the incident, or from the last incident in a series (<strong>section 9(1)</strong>), extendable by a further three months for reasons recorded in writing (the <strong>proviso to section 9(1)</strong>);</li>
+      <li>a copy of the complaint to the respondent, in <em>working days</em>, under the Rules;</li>
+      <li>the respondent's reply with documents and witnesses, also in working days;</li>
+      <li>completion of the inquiry — <strong>ninety days</strong>, <strong>section 11(4)</strong>, the one period the Act fixes in days;</li>
+      <li>the Committee's report to the employer — ten days from the completion of the inquiry, <strong>section 13(1)</strong>;</li>
+      <li>the employer's action on the recommendation — sixty days from receipt, <strong>section 13(4)</strong>;</li>
+      <li>an appeal by either party — ninety days, <strong>section 18(2)</strong>.</li>
+    </ul>
+
+    <p>Each is shown with the day it runs from, the day it is due, how many days are left, and — once the step has been taken — whether it was taken in time. A clock whose starting event has not happened yet reads <em>waiting</em>, not running and not overdue, because a report cannot be late before the inquiry it reports on has ended. The register leads with the case that has an overdue step, then with the one closest to its deadline, and names the single next thing that has to happen. The complainant's own limitation period is never offered as the Committee's next action.</p>
+
+    <p>The two working-day periods are counted on your own week, which you set. A six-day week with Sunday off is the default, deliberately: it puts those deadlines earlier, never later, than a five-day week would.</p>
+
+    <p><strong>It compiles the annual report.</strong> Section 21 requires the Committee to submit an annual report to the employer and to the District Officer; section 22 requires the employer to include the number of cases filed and their disposal in its own annual report, or where no annual report is required, to intimate the number to the District Officer. The tool counts the figures from the register — complaints received in the year, complaints disposed of, cases pending past the inquiry period at the year end, workshops and awareness programmes carried out, and the nature of the action the employer took — and then checks them against each other.</p>
+
+    <p>That check is the part a spreadsheet does not do. Cases carried in, plus cases received, less cases disposed of, is what should be left open at the year end. When it is not, a closing date is missing or falls outside the year, and the tool says so in words before the report goes anywhere. It also tells you when no awareness programme is recorded for the year, when cases were closed with no nature of action recorded against them, and when the Committee was not properly constituted at the year end — which is a separate contravention that the annual report will not cure.</p>
+
+    <h2>Who it's for</h2>
+    <p>Small Indian employers and the people who keep them compliant: <strong>HR consultants</strong> running the function for several clients, <strong>small-company admins</strong> who are also the whole of HR, and <strong>Internal Committee members</strong> — often an external NGO member who sits on three or four Committees and needs each one's clock kept straight.</p>
+    <p>The threshold that makes an Internal Committee mandatory is ten workers, so this is squarely a tool for the ten-to-two-hundred band: too big to be outside the Act, too small to have a compliance department. An employer below ten workers can still constitute a Committee voluntarily and the tool supports that, noting on the order that it is voluntary at that headcount and that a complaint against the employer goes to the Local Committee in any case.</p>
+    <p>Section 4(1) requires a Committee at each office or administrative unit, so an employer with branches runs one data file per unit.</p>
+
+    <h2>Confidentiality — read this part</h2>
+
+    <p><strong>The register holds case references and dates, not names.</strong> There is no field in it for the aggrieved woman, the respondent or a witness, and that is a design decision rather than an omission. Section 16 of the Act prohibits the publication or making known of the contents of a complaint, the identity and addresses of the aggrieved woman, the respondent and the witnesses, information relating to the conciliation and inquiry proceedings, and the Committee's recommendations and the action taken. Keeping the identities out of the file the tool writes means the file can be opened to check a date, sit in a backup, or be shown to an auditor without breaching that section. The Committee keeps the complaint, the statements and the names in its own sealed custody, where they belong.</p>
+
+    <p>The category and notes fields are kept short for the same reason, and the tool refuses a category long enough to hold a story. A test in the repository fails if anyone adds a field that would hold an identity.</p>
+
+    <p><strong>Where the data lives.</strong> One JSON file on your own machine, at the path you give <code>-data</code>, printed when the tool starts and shown in the interface. It is written with owner-only permissions — readable by the account that runs the tool and by nobody else — and written atomically, to a temporary file in the same directory which is then renamed into place, so an interrupted write cannot corrupt what you already had. Saving narrows the permissions every time, in case the file arrived from a backup wider open than it should be.</p>
+
+    <p><strong>Who can read it.</strong> Anyone who can log in as the account that runs the tool. Anyone who holds a backup or a copy of that file. Anyone with physical access to an unencrypted disk it sits on. A file mode is not a discharge of the duty under section 16 — that duty is the employer's and the Committee's. Put the file on an encrypted volume, keep it out of shared folders and sync services, and treat a copy of it the way you would treat the Committee's paper file.</p>
+
+    <p><strong>Nothing leaves the machine.</strong> The interface is embedded in the binary and served from the loopback address. The tool makes <strong>no outbound network connection of any kind</strong>: no account, no telemetry, no analytics, no update check, no third-party script or font, no connection to any government portal. There is nothing to sign in to and nothing to opt out of.</p>
+
+    <h2>The rules it implements</h2>
+
+    <table class="breakdown">
+      <thead><tr><th>What</th><th>Provision</th><th>Default</th></tr></thead>
+      <tbody>
+        <tr><td>Workers at or above which an Internal Committee is mandatory</td><td>ss. 4 and 6</td><td>10</td></tr>
+        <tr><td>Members from amongst employees, besides the Presiding Officer</td><td>s. 4(2)(b)</td><td>2</td></tr>
+        <tr><td>External Member — NGO, association, or familiar with these issues</td><td>s. 4(2)(c)</td><td>1</td></tr>
+        <tr><td>Share of the total Members nominated who must be women</td><td>s. 4(4)</td><td>one-half</td></tr>
+        <tr><td>Longest term of a Member from the date of nomination</td><td>s. 4(3)</td><td>3 years</td></tr>
+        <tr><td>Period to make a complaint, from the incident or the last of a series</td><td>s. 9(1)</td><td>3 months</td></tr>
+        <tr><td>Further period the Committee may allow, for reasons in writing</td><td>proviso to s. 9(1)</td><td>3 months</td></tr>
+        <tr><td>Copy of the complaint to the respondent</td><td>the Rules, 2013</td><td>7 working days</td></tr>
+        <tr><td>Respondent's reply, with documents and witnesses</td><td>the Rules, 2013</td><td>10 working days</td></tr>
+        <tr><td>Members present for the inquiry, including the Presiding Officer</td><td>the Rules, 2013</td><td>3</td></tr>
+        <tr><td><strong>Inquiry to be completed</strong></td><td><strong>s. 11(4)</strong></td><td><strong>90 days</strong></td></tr>
+        <tr><td>Report to the employer after the inquiry is completed</td><td>s. 13(1)</td><td>10 days</td></tr>
+        <tr><td>Employer to act on the recommendation</td><td>s. 13(4)</td><td>60 days</td></tr>
+        <tr><td>Leave to the aggrieved woman while the inquiry is pending</td><td>s. 12(1)</td><td>up to 3 months</td></tr>
+        <tr><td>Appeal by either party</td><td>s. 18(2)</td><td>90 days</td></tr>
+        <tr><td>Annual report to the employer and the District Officer</td><td>ss. 21 and 22</td><td>each calendar year</td></tr>
+        <tr><td>Annual report due by</td><td><em>no provision fixes a date</em></td><td>31 January — practice</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Where we stopped short, deliberately</h2>
+
+    <details class="assumptions" open>
+      <summary>Every figure, and what it rests on</summary>
+      <p><strong>No penalty amount appears anywhere in this tool.</strong> Section 26 provides a penalty for an employer who fails to constitute an Internal Committee or otherwise contravenes the Act, and a higher penalty on a repeated contravention. The documents say that and send you to the current text of the section for the figures. A wrong rupee amount in a document an employer signs is worse than no amount at all, and there is a test in the repository that fails if any money figure finds its way into a generated document.</p>
+      <p><strong>Rule sub-clause numbers are not cited.</strong> Two of the periods — the copy to the respondent and the respondent's reply — and the inquiry quorum come from the Rules made under the Act rather than from the Act itself. The tool names <em>the Rules, 2013</em> and the period, and does not cite a rule number it would not vouch for. The figures are editable like every other.</p>
+      <p><strong>The day the ninety days start is a reading, and the tool admits it.</strong> Section 11(4) fixes the inquiry at ninety days but does not spell out in terms which day they run from. This tool counts them from the date the complaint was received, which is also the reading the annual report's "pending for more than ninety days" figure assumes. If your Committee counts from the day the complaint was placed before it, record that as the date received or adjust the period. The note is on the clock itself, in the interface, not buried here.</p>
+      <p><strong>The annual report's due date is practice, not law.</strong> Neither the Act nor the Rules, as this tool reads them, fixes a date by which the annual report must reach the District Officer. The default of 31 January is a common administrative convention and the tool labels it as one. Ask your District Officer.</p>
+      <p><strong>"Working days" is your week, because the Rules do not define it.</strong> Two periods are counted in working days and the term is not defined. The tool uses the workplace's own weekly-off days and holiday list, and defaults to a six-day week with Sunday off because that puts the deadlines earlier rather than later.</p>
+      <p><strong>The annual report's format is the District Officer's, not ours.</strong> The Rules prescribe the report's contents and a District Officer may want it in a particular form. The tool gathers and cross-checks the five figures and gives you them as text to transcribe. It is the figures, not the form.</p>
+      <p><strong>No conciliation or inquiry content is stored.</strong> The register records that a route was taken and on what date, never what was said. Statements, evidence and the Committee's reasoning stay in the Committee's own file.</p>
+      <p><strong>No sector thresholds, no state variations.</strong> Several states have their own rules and notifications under the Act, and some District Officers ask for more than the Act does. The tool ships none of that and every parameter is yours to change.</p>
+    </details>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre># build it once, then run the binary anywhere
+go build -o posh-act-compliance-box .
+./posh-act-compliance-box
+
+# or run it straight from the source directory
+go run .
+
+# choose a different port, and put the register where it belongs
+./posh-act-compliance-box -addr 127.0.0.1:8228 -data ~/Private/ic-register.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. It binds to the loopback address, so it is not reachable from your network unless you deliberately change <code>-addr</code> — and for a confidential register, do not.</p>
+    <p>Start under <strong>Settings &amp; the rules</strong>: the employer's details, the district and the District Officer, and the headcount. Then nominate the Committee under <strong>Internal Committee</strong> and read the composition check. The documents fill themselves in from there.</p>
+
+    <h2>Features</h2>
+    <div class="featgrid">
+      <div class="feat">
+        <h3>Composition check, on a date</h3>
+        <p>Every seat in section 4(2), the women's share in section 4(4) and the three-year term cap in section 4(3), checked for the day you ask about. Terms that have run out unseat their Member and are reported; terms ending within sixty days are warned about.</p>
+      </div>
+      <div class="feat">
+        <h3>Findings, not a score</h3>
+        <p>Each line says what is wrong, what the Act asks for, and which provision it comes from. Gaps are failures; warnings are things that become failures if nobody acts. Judgements the tool cannot make are named as such.</p>
+      </div>
+      <div class="feat">
+        <h3>The order constituting the IC</h3>
+        <p>The written order section 4(1) requires, naming every seated Member with seat, term and contact details, with the confidentiality and annual-report duties stated on its face.</p>
+      </div>
+      <div class="feat">
+        <h3>A policy generated from the Act</h3>
+        <p>Fifteen sections following the Act's own structure, with your periods filled in. Change a period and the policy changes. Every decision left to the employer is a visible square bracket.</p>
+      </div>
+      <div class="feat">
+        <h3>The display notice</h3>
+        <p>The short notice section 19(b) requires at a conspicuous place: the prohibition, where to complain and to whom, the confidentiality guarantee, and the fact that the police remain an option. It refuses to be generated without a Committee to name.</p>
+      </div>
+      <div class="feat">
+        <h3>Seven clocks per case</h3>
+        <p>Each with its starting event named, its deadline, days left, and whether a completed step was in time or late. Working-day periods counted on your own week and holidays.</p>
+      </div>
+      <div class="feat">
+        <h3>The next thing to do</h3>
+        <p>The register leads with the overdue case and names the single next step. A clock that has not started reads waiting, not overdue.</p>
+      </div>
+      <div class="feat">
+        <h3>The limitation period, without a verdict</h3>
+        <p>Whether the complaint arrived inside the three months, and the date the period ran to — with the extension applied if the Committee granted one, and the reasons it recorded. Whether to extend is never the tool's call.</p>
+      </div>
+      <div class="feat">
+        <h3>Annual report, cross-checked</h3>
+        <p>The five figures counted from the register, plus the reconciliation that catches a missing closing date, a year with no awareness programme, and cases closed with no action recorded.</p>
+      </div>
+      <div class="feat">
+        <h3>Workshops recorded as they happen</h3>
+        <p>Section 19(c) programmes logged with date and attendance, so the annual report's count is a record rather than a reconstruction.</p>
+      </div>
+      <div class="feat">
+        <h3>Every figure editable, every one cited</h3>
+        <p>Twenty parameters, each marked <em>check current rules</em>, each shown with the provision it comes from or an admission that no provision fixes it. One button puts them back to the Act's own figures.</p>
+      </div>
+      <div class="feat">
+        <h3>Names stay out of the file</h3>
+        <p>The register has no field for a complainant, a respondent or a witness. A repository test fails if anyone adds one.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <p><strong>This tool knows only what you typed into it.</strong> A case you did not add cannot appear; a date typed wrongly stays wrong; and a composition check can only test the facts it was given. It is not a filing service, it submits nothing on anyone's behalf, and it is connected to no government system.</p>
+      <p>Confirm the current text of the Act and the Rules, and your own State's rules and your District Officer's requirements, before acting on anything here. Where a woman has been harassed, the Act's remedies are not the only ones: several forms of sexual harassment are also offences under criminal law, and nothing in the Act or in this tool takes away her right to go to the police.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

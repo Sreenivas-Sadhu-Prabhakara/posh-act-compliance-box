@@ -260,7 +260,7 @@ func (r *Register) Committee(asOf Date) CommitteeCheck {
 	}
 	w := r.Workplace
 	if w.SheBoxOn.Zero() || w.SheBoxOn.After(asOf) {
-		check.Findings = append(check.Findings, Finding{Warning, "SHe-Box registration not recorded",
+		check.Findings = append(check.Findings, Finding{Warning, "SHe-Box registration not recorded by this date",
 			SheBoxStep + " Once registered, record the date and reference under Settings & the rules, The workplace.", SheBoxBasis})
 	} else {
 		check.Findings = append(check.Findings, Finding{Met, "Registered on SHe-Box",

@@ -75,3 +75,18 @@ func TestAFileSavedBeforeSheBoxStillOpens(t *testing.T) {
 		t.Fatalf("old file read as %+v", r.Workplace)
 	}
 }
+
+func TestSheBoxInADocumentDatedBeforeTheRegistration(t *testing.T) {
+	r := seeded(t)
+	r.Workplace.SheBoxOn, r.Workplace.SheBoxRef = MustParseDate("2026-07-10"), "SHB/KA/0042"
+	// An order or policy dated before the registration must not state it.
+	early := MustParseDate("2026-06-01")
+	for name, text := range map[string]string{"order": r.ICOrder(early), "policy": r.Policy(early)} {
+		if has(text, "is registered on the SHe-Box portal") || !has(text, "[Register your Internal Committee on the SHe-Box portal") {
+			t.Errorf("%s dated 1 June 2026 states a registration of 10 July 2026", name)
+		}
+	}
+	if late := r.ICOrder(MustParseDate("2026-07-10")); !has(late, "registered on the SHe-Box portal (shebox.wcd.gov.in), on 10 July 2026") {
+		t.Errorf("order dated on the registration day:\n%s", late)
+	}
+}

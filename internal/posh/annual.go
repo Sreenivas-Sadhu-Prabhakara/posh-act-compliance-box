@@ -168,6 +168,9 @@ func (r *Register) AnnualFor(year int) Annual {
 	if !check.Compliant {
 		out.Notes = append(out.Notes, "The Internal Committee was not properly constituted at the end of the year on this tool's check. The composition gaps are a separate contravention and will not be cured by the annual report.")
 	}
+	if w := r.Workplace; (check.Required || len(check.Seated) > 0) && (w.SheBoxOn.Zero() || w.SheBoxOn.After(to)) {
+		out.Notes = append(out.Notes, "No SHe-Box registration is recorded by the year end. "+SheBoxStep)
+	}
 	if strings.TrimSpace(r.Workplace.DistrictOfficer) == "" {
 		out.Notes = append(out.Notes, "No District Officer is recorded, so the report has nobody to be addressed to. The District Officer is notified by the State Government for each district.")
 	}

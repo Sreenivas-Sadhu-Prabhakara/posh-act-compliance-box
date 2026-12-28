@@ -100,6 +100,8 @@
     $("s-order-ref").value = w.icOrderRef || "";
     $("s-order-on").value = w.icOrderOn || "";
     $("s-policy-on").value = w.policyAdoptedOn || "";
+    $("s-shebox-on").value = w.sheBoxOn || "";
+    $("s-shebox-ref").value = w.sheBoxRef || "";
 
     drawMembers();
     drawAwareness();
@@ -497,6 +499,7 @@
       input.min = "0";
       input.step = "1";
       input.id = "p-" + field;
+      input.setAttribute("aria-label", fieldLabels[field] || citation.label);
       input.value = state.params[field];
       row.appendChild(input);
       box.appendChild(row);
@@ -547,7 +550,9 @@
       signatoryPost: $("s-post").value,
       policyAdoptedOn: $("s-policy-on").value,
       icOrderRef: $("s-order-ref").value,
-      icOrderOn: $("s-order-on").value
+      icOrderOn: $("s-order-on").value,
+      sheBoxOn: $("s-shebox-on").value,
+      sheBoxRef: $("s-shebox-ref").value
     }).then(applyState).then(function () { flash("Saved.", "ok"); }).catch(fail);
   }
 

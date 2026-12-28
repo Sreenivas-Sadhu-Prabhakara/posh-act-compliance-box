@@ -31,7 +31,30 @@ type Workplace struct {
 	// ICOrderRef and ICOrderOn are the written order section 4(1) requires.
 	ICOrderRef string `json:"icOrderRef"`
 	ICOrderOn  Date   `json:"icOrderOn"`
+	// SheBoxOn and SheBoxRef record the Internal Committee's registration on
+	// the SHe-Box portal (see SheBoxStep). Blank in files saved before
+	// 29 December 2026, which is read as "not recorded", never as "registered".
+	SheBoxOn  Date   `json:"sheBoxOn"`
+	SheBoxRef string `json:"sheBoxRef"`
 }
+
+// SheBoxStep is the one place this tool states the SHe-Box registration step.
+// It is not a duty in the Act: several States and districts have ordered
+// private employers to register their Internal Committee on the portal, so it
+// is a warning, never a gap. Notices known on 22 December 2026, from one law
+// firm's list (https://www.legal500.com/intelligence/india/employment-and-hr/mwcd-notification-on-she-box-portal):
+// Jaipur District Collector (10 or more people, within 15 days of the notice);
+// Delhi Department of Women and Child Development (public notice of
+// 12 June 2025, all private entities); Karnataka Labour Department (all
+// establishments, citing the section 26 penalty); Noida District Probationary
+// Officer (over 10 employees); Odisha (more than 10 employees). Background: the
+// Supreme Court's orders of 3 December 2024 and 12 August 2025 on district
+// surveys, with committee details uploaded to SHe-Box.
+const (
+	SheBoxPortal = "shebox.wcd.gov.in"
+	SheBoxStep   = "Register your Internal Committee on the SHe-Box portal, " + SheBoxPortal + ". Several States and districts have ordered private employers to do this (among them Jaipur, Delhi, Karnataka, Noida and Odisha; Karnataka's notice cites the section 26 penalty); check the notice for your place."
+	SheBoxBasis  = "orders of several States and districts, not the Act itself"
+)
 
 // Validate checks the little this tool needs to write a usable document.
 func (w Workplace) Validate() error {
@@ -227,8 +250,23 @@ func (r *Register) DeleteAwareness(on Date, kind string) error {
 }
 
 // Committee checks the composition of the Internal Committee on a given day.
+//
+// The SHe-Box line is added here, not in CheckCommittee, because it is about
+// the workplace record rather than the composition, and it is a warning only.
 func (r *Register) Committee(asOf Date) CommitteeCheck {
-	return CheckCommittee(r.Members, r.Workplace.Workers, r.Params, asOf)
+	check := CheckCommittee(r.Members, r.Workplace.Workers, r.Params, asOf)
+	if !check.Required && len(check.Seated) == 0 {
+		return check
+	}
+	w := r.Workplace
+	if w.SheBoxOn.Zero() || w.SheBoxOn.After(asOf) {
+		check.Findings = append(check.Findings, Finding{Warning, "SHe-Box registration not recorded",
+			SheBoxStep + " Once registered, record the date and reference under Settings & the rules, The workplace.", SheBoxBasis})
+	} else {
+		check.Findings = append(check.Findings, Finding{Met, "Registered on SHe-Box",
+			fmt.Sprintf("Recorded as registered on %s, reference %s. Keep the details on the portal in step with the Committee.", w.SheBoxOn.Long(), blank(w.SheBoxRef, "not recorded")), SheBoxBasis})
+	}
+	return check
 }
 
 // CaseRow is one line of the case register as the Committee reads it: the case,

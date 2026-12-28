@@ -42,7 +42,8 @@
 .finding .d { font-size: .86rem; color: var(--ink-2); margin-top: 3px; }
 .finding .p { font-family: var(--mono); font-size: .7rem; color: var(--ink-3); margin-top: 6px; }
 .finding.gap { border-left: 3px solid var(--bad); } .finding.gap .t { color: var(--bad); }
-.finding.warning { border-left: 3px solid var(--warn); } .finding.warning .t { color: var(--warn); }
+.finding.warning { border-left: 3px solid var(--warn); background: var(--surface); } .finding.warning .t { color: var(--warn); } /* --warn on --surface-2 is 4.4:1 */
+.foot a { text-decoration: underline; text-underline-offset: 3px; }
 .finding.met { border-left: 3px solid var(--ok); }
 
 /* counts strip */

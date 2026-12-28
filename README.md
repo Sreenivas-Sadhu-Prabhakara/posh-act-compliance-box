@@ -46,6 +46,17 @@ day it is due, how many days are left, and — once the step is taken — whethe
 time. A clock whose starting event has not happened reads *waiting*, not overdue. The
 register leads with the overdue case and names the single next step.
 
+**Reminds you to register the Committee on SHe-Box.** Several States and districts have
+ordered private employers to register their Internal Committee on the SHe-Box portal,
+[shebox.wcd.gov.in](https://shebox.wcd.gov.in): Jaipur (10 or more people, within 15 days
+of the notice), Delhi (public notice of 12 June 2025), Karnataka (which cites the section 26
+penalty), Noida and Odisha among them. It is not a duty in the Act and no national rule
+was found ordering every employer to do it, so the tool records the date and reference of
+your registration and, while they are blank at a headcount that needs a Committee, shows a
+warning (not a gap) in the composition check, the order, the policy and the annual-report
+notes: *check the notice for your place*. Files saved before 29 December 2026 have no
+registration recorded and show the warning until you enter it.
+
 **Compiles the annual report** to the employer and the District Officer (sections 21 and
 22): complaints received, complaints disposed of, cases pending past the inquiry period at
 the year end, workshops and awareness programmes carried out, and the nature of the action
@@ -124,6 +135,7 @@ Every figure below is editable in the tool and marked *check current rules*.
 | Appeal by either party | s. 18(2) | 90 days |
 | Annual report to the employer and the District Officer | ss. 21 and 22 | each calendar year |
 | Annual report due by | *no provision fixes a date* | 31 January — practice |
+| Register the Internal Committee on SHe-Box (shebox.wcd.gov.in) | *not the Act*: orders of several States and districts — Jaipur, Delhi (12 June 2025), Karnataka, Noida, Odisha ([list](https://www.legal500.com/intelligence/india/employment-and-hr/mwcd-notification-on-she-box-portal), checked 22 December 2026) | a warning while no registration date is recorded; never blocks the check |
 
 The generated policy and notice also state, without inventing figures: the prohibition
 (s. 3(1)), the definition (s. 2(n)) and the circumstances (s. 3(2)); conciliation at the
@@ -184,9 +196,10 @@ Committee** and read the composition check. The documents fill themselves in fro
   default puts those deadlines earlier, never later.
 - **It stores no conciliation or inquiry content** — no statements, no evidence, no
   reasoning. Only that a route was taken and on what date.
-- **It ships no state variations.** Several states have their own rules and notifications
-  under the Act and some District Officers ask for more than the Act does. Every parameter
-  is yours to change.
+- **It ships no state variations** beyond the SHe-Box reminder. Several states have their
+  own rules and notifications under the Act and some District Officers ask for more than
+  the Act does. The tool does not know which SHe-Box notice, if any, covers your district,
+  or its deadline. Every parameter is yours to change.
 - **It knows only what you typed in.** A case you did not add cannot appear, a date typed
   wrongly stays wrong, and a composition check can only test the facts it was given.
 - **It is not a filing service.** It submits nothing on anybody's behalf and is connected

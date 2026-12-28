@@ -146,6 +146,8 @@ func (r *Register) ICOrder(on Date) string {
 	d.wrapped(fmt.Sprintf("4. The Committee shall submit an annual report to the employer and to the District Officer in each calendar year, under section 21 of the Act. [Confirm the format and the date the District Officer of %s requires — this tool does not know it.]", blank(r.Workplace.District, "the district")))
 	d.blank()
 	d.wrapped("5. The employer shall provide the Committee with the facilities it needs to deal with a complaint and to conduct an inquiry, as section 19 requires.")
+	d.blank()
+	d.wrapped("6. " + r.sheBoxLine())
 
 	if check.Workers < r.Params.MinWorkersForIC {
 		d.heading("Note on the headcount")
@@ -155,6 +157,15 @@ func (r *Register) ICOrder(on Date) string {
 	r.signature(d)
 	r.footer(d)
 	return d.String()
+}
+
+// sheBoxLine is the SHe-Box sentence for a document: the registration as
+// recorded, or the step still to take.
+func (r *Register) sheBoxLine() string {
+	if w := r.Workplace; !w.SheBoxOn.Zero() {
+		return fmt.Sprintf("The Committee is registered on the SHe-Box portal (%s), on %s, reference %s.", SheBoxPortal, w.SheBoxOn.Long(), blank(w.SheBoxRef, "reference"))
+	}
+	return "[" + SheBoxStep + "]"
 }
 
 func contactLine(m Member) string {
@@ -266,6 +277,9 @@ func (r *Register) Policy(on Date) string {
 	d.wrapped("Section 19 of the Act places duties on the employer, which this employer accepts: to provide a safe working environment; to display at a conspicuous place at the workplace the penal consequences of sexual harassment and the order constituting the Internal Committee; to organise workshops and awareness programmes at regular intervals to sensitise employees, and orientation programmes for the Members of the Committee; to provide the Committee with the facilities it needs; to assist in securing the attendance of the respondent and witnesses; to make available to the Committee the information it requires; to provide assistance to a woman who chooses to file a complaint under the Indian penal law; to treat sexual harassment as misconduct under the service rules and to initiate action for it; and to monitor the timely submission of the Committee's reports.")
 	d.blank()
 	d.wrapped("Failure to constitute an Internal Committee or otherwise to contravene the Act attracts a penalty under section 26, and on a repeated contravention a higher penalty and consequences for the employer's licence or registration. [Read the current text of section 26 for the figures — this tool deliberately does not state them.]")
+
+	d.blank()
+	d.wrapped(r.sheBoxLine())
 
 	d.heading("14. Annual reporting")
 	d.wrapped(fmt.Sprintf("The Committee submits an annual report to the employer and to the District Officer each calendar year under section 21, and the employer includes the number of cases filed and their disposal in its own annual report, or where no annual report is required, intimates the number to the District Officer, under section 22. The report for a year is prepared and filed by the %d %s following it. [Confirm the date and the format your District Officer requires — no provision this tool is sure of fixes one.]", p.AnnualDueDay, timeMonth(p.AnnualDueMonth)))
